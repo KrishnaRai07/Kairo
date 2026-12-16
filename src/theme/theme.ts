@@ -64,26 +64,26 @@ export interface ThemeColors {
 }
 
 export const darkColors: ThemeColors = {
-  // Obsidian Precision — Focus, Surgical Clarity & Laser Glow
-  primary: '#6366F1', // Electric Indigo
+  // Obsidian & Slate — Minimal, Linear-inspired Clarity
+  primary: '#5E6AD2',
   primaryDark: '#4F46E5',
   primaryLight: '#818CF8',
-  primaryTint: 'rgba(99, 102, 241, 0.15)',
-  primaryGlow: 'rgba(99, 102, 241, 0.25)',
+  primaryTint: 'rgba(94, 106, 210, 0.14)',
+  primaryGlow: 'rgba(94, 106, 210, 0.22)',
 
-  background: '#0B0F19', // Deep Obsidian Void
-  surface: '#111827',     // Precision Glass Card
-  surfaceSecondary: '#161F30', // Layered Depth
-  surfaceMuted: '#1E293B',
+  background: '#0B0C10',
+  surface: '#14161D',
+  surfaceSecondary: '#1B1E28',
+  surfaceMuted: '#252936',
 
-  textPrimary: '#F9FAFB',   // Maximum contrast crisp white
-  textSecondary: '#9CA3AF', // Muted slate
-  textMuted: '#6B7280',     // Dark slate
-  textInverse: '#0B0F19',
+  textPrimary: '#F3F4F6',
+  textSecondary: '#8A8F98',
+  textMuted: '#6B7280',
+  textInverse: '#0B0C10',
 
-  borderSubtle: 'rgba(255, 255, 255, 0.08)', // 1px glass highlight
-  borderMedium: 'rgba(255, 255, 255, 0.16)',
-  borderFocus: '#38BDF8',
+  borderSubtle: 'rgba(255, 255, 255, 0.06)',
+  borderMedium: 'rgba(255, 255, 255, 0.14)',
+  borderFocus: '#5E6AD2',
 
   status: {
     inProgress: '#38BDF8', // Laser Cyan
@@ -133,10 +133,10 @@ export const lightColors: ThemeColors = {
   primaryTint: '#EEF2FF',
   primaryGlow: 'rgba(79, 70, 229, 0.15)',
 
-  background: '#FAF8F5',
+  background: '#F8F9FA',
   surface: '#FFFFFF',
-  surfaceSecondary: '#F4F1EA',
-  surfaceMuted: '#EAE6DF',
+  surfaceSecondary: '#F1F3F5',
+  surfaceMuted: '#E9ECEF',
 
   textPrimary: '#1E2530',
   textSecondary: '#5C667A',
