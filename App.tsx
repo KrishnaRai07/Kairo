@@ -14,6 +14,17 @@ import {
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import * as Notifications from 'expo-notifications';
+import {
+  Sun,
+  Moon,
+  Target,
+  Calendar,
+  BarChart3,
+  Settings,
+  Plus,
+  Sprout,
+  CalendarDays,
+} from 'lucide-react-native';
 import { ThemeProvider } from './src/theme/ThemeContext';
 import { useTasks } from './src/hooks/useTasks';
 import { TaskRepository } from './src/database/taskRepository';
@@ -336,7 +347,11 @@ export default function App() {
           activeOpacity={0.7}
           accessibilityLabel="Toggle Theme"
         >
-          <Text style={styles.headerThemeIcon}>{isDark ? '☀️' : '🌙'}</Text>
+          {isDark ? (
+            <Sun size={18} color={activeTheme.colors.textPrimary} strokeWidth={2} />
+          ) : (
+            <Moon size={18} color={activeTheme.colors.textPrimary} strokeWidth={2} />
+          )}
         </TouchableOpacity>
       </View>
 
@@ -392,7 +407,9 @@ export default function App() {
               </View>
             ) : tasks.length === 0 ? (
               <View style={styles.emptyContainer}>
-                <Text style={styles.emptyIcon}>🌱</Text>
+                <View style={{ marginBottom: 12 }}>
+                  <Sprout size={36} color={activeTheme.colors.primary} strokeWidth={1.75} />
+                </View>
                 <Text style={[styles.emptyTitle, { color: activeTheme.colors.textPrimary }]}>
                   Nothing Scheduled
                 </Text>
@@ -486,7 +503,9 @@ export default function App() {
               </Text>
               {tasks.length === 0 ? (
                 <View style={styles.emptyContainer}>
-                  <Text style={styles.emptyIcon}>🗓️</Text>
+                  <View style={{ marginBottom: 12 }}>
+                    <CalendarDays size={36} color={activeTheme.colors.primary} strokeWidth={1.75} />
+                  </View>
                   <Text style={[styles.emptyTitle, { color: activeTheme.colors.textPrimary }]}>
                     No Tasks for this Date
                   </Text>
@@ -547,7 +566,11 @@ export default function App() {
           onPress={() => setActiveTab('today')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabIcon, activeTab === 'today' && styles.tabIconActive]}>🎯</Text>
+          <Target
+            size={20}
+            color={activeTab === 'today' ? (isDark ? '#38BDF8' : activeTheme.colors.primary) : activeTheme.colors.textMuted}
+            strokeWidth={activeTab === 'today' ? 2.25 : 1.75}
+          />
           <Text
             style={[
               styles.tabLabel,
@@ -563,7 +586,11 @@ export default function App() {
           onPress={() => setActiveTab('schedule')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabIcon, activeTab === 'schedule' && styles.tabIconActive]}>📅</Text>
+          <Calendar
+            size={20}
+            color={activeTab === 'schedule' ? (isDark ? '#38BDF8' : activeTheme.colors.primary) : activeTheme.colors.textMuted}
+            strokeWidth={activeTab === 'schedule' ? 2.25 : 1.75}
+          />
           <Text
             style={[
               styles.tabLabel,
@@ -584,7 +611,7 @@ export default function App() {
           activeOpacity={0.85}
           accessibilityLabel="Add Task"
         >
-          <Text style={styles.centerFabPlus}>+</Text>
+          <Plus size={26} color="#FFFFFF" strokeWidth={2.5} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -592,7 +619,11 @@ export default function App() {
           onPress={() => setActiveTab('insights')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabIcon, activeTab === 'insights' && styles.tabIconActive]}>📊</Text>
+          <BarChart3
+            size={20}
+            color={activeTab === 'insights' ? (isDark ? '#38BDF8' : activeTheme.colors.primary) : activeTheme.colors.textMuted}
+            strokeWidth={activeTab === 'insights' ? 2.25 : 1.75}
+          />
           <Text
             style={[
               styles.tabLabel,
@@ -608,7 +639,11 @@ export default function App() {
           onPress={() => setActiveTab('settings')}
           activeOpacity={0.7}
         >
-          <Text style={[styles.tabIcon, activeTab === 'settings' && styles.tabIconActive]}>⚙️</Text>
+          <Settings
+            size={20}
+            color={activeTab === 'settings' ? (isDark ? '#38BDF8' : activeTheme.colors.primary) : activeTheme.colors.textMuted}
+            strokeWidth={activeTab === 'settings' ? 2.25 : 1.75}
+          />
           <Text
             style={[
               styles.tabLabel,

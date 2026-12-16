@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Platform } from 'react-native';
+import { Check } from 'lucide-react-native';
 import { Task } from '../types/task';
 import { formatTime, formatDuration } from '../utils/dateUtils';
 import { useTheme } from '../theme/ThemeContext';
@@ -99,11 +100,12 @@ export const ActiveTaskHero: React.FC<Props> = ({
       {/* Fast 1-Tap Execution Actions */}
       <View style={styles.actionRow}>
         <TouchableOpacity
-          style={styles.completeHeroBtn}
+          style={[styles.completeHeroBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
           onPress={() => onComplete(activeTask)}
           activeOpacity={0.85}
         >
-          <Text style={styles.completeHeroText}>✓ Mark as Done</Text>
+          <Check size={16} color="#FFFFFF" strokeWidth={2.5} />
+          <Text style={styles.completeHeroText}>Mark as Done</Text>
         </TouchableOpacity>
 
         <TouchableOpacity

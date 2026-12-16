@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Platform } from 'react-native';
+import { Calendar, ChevronLeft, ChevronRight, ChevronDown, Check, Zap, Clock, AlertTriangle, X } from 'lucide-react-native';
 import { DayProgressSummary } from '../types/task';
 import { formatDate, isToday, addDays } from '../utils/dateUtils';
 import { useTheme } from '../theme/ThemeContext';
@@ -31,7 +32,7 @@ export const HeaderProgress: React.FC<Props> = ({
           onPress={() => onDateChange(addDays(selectedDate, -1))}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Text style={styles.navButtonText}>‹</Text>
+          <ChevronLeft size={18} color={theme.colors.textSecondary} strokeWidth={2.2} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -39,9 +40,9 @@ export const HeaderProgress: React.FC<Props> = ({
           onPress={onOpenCalendar || (() => onDateChange(new Date()))}
           activeOpacity={0.7}
         >
-          <Text style={styles.calendarIcon}>📅</Text>
+          <Calendar size={16} color={theme.colors.primary} strokeWidth={2} style={{ marginRight: 6 }} />
           <Text style={styles.dateText}>{formatDate(selectedDate)}</Text>
-          <Text style={styles.dropdownChevron}>▾</Text>
+          <ChevronDown size={15} color={theme.colors.textMuted} strokeWidth={2} style={{ marginLeft: 4 }} />
           {isToday(selectedDate) && (
             <View style={styles.todayPill}>
               <Text style={styles.todayText}>Today</Text>
@@ -54,7 +55,7 @@ export const HeaderProgress: React.FC<Props> = ({
           onPress={() => onDateChange(addDays(selectedDate, 1))}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Text style={styles.navButtonText}>›</Text>
+          <ChevronRight size={18} color={theme.colors.textSecondary} strokeWidth={2.2} />
         </TouchableOpacity>
       </View>
 
@@ -81,38 +82,43 @@ export const HeaderProgress: React.FC<Props> = ({
 
         {/* Airy Pill Stats (Clean single-line flow, only non-zero or crisp pills) */}
         <View style={styles.pillsRow}>
-          <View style={[styles.miniPill, { backgroundColor: theme.colors.status.completedBg }]}>
+          <View style={[styles.miniPill, { backgroundColor: theme.colors.status.completedBg, flexDirection: 'row', alignItems: 'center', gap: 4 }]}>
+            <Check size={12} color={theme.colors.status.completed} strokeWidth={2.5} />
             <Text style={[styles.miniPillText, { color: theme.colors.status.completed }]}>
-              ✓ {summary.completed} Done
+              {summary.completed} Done
             </Text>
           </View>
 
           {summary.inProgress > 0 && (
-            <View style={[styles.miniPill, { backgroundColor: theme.colors.status.inProgressBg }]}>
+            <View style={[styles.miniPill, { backgroundColor: theme.colors.status.inProgressBg, flexDirection: 'row', alignItems: 'center', gap: 4 }]}>
+              <Zap size={12} color={theme.colors.status.inProgress} strokeWidth={2.5} />
               <Text style={[styles.miniPillText, { color: theme.colors.status.inProgress }]}>
-                ⚡ {summary.inProgress} Active
+                {summary.inProgress} Active
               </Text>
             </View>
           )}
 
-          <View style={[styles.miniPill, { backgroundColor: theme.colors.surfaceSecondary }]}>
+          <View style={[styles.miniPill, { backgroundColor: theme.colors.surfaceSecondary, flexDirection: 'row', alignItems: 'center', gap: 4 }]}>
+            <Clock size={12} color={theme.colors.textSecondary} strokeWidth={2.2} />
             <Text style={[styles.miniPillText, { color: theme.colors.textSecondary }]}>
-              ⏳ {summary.upcoming} Queue
+              {summary.upcoming} Queue
             </Text>
           </View>
 
           {summary.missed > 0 && (
-            <View style={[styles.miniPill, { backgroundColor: theme.colors.status.missedBg }]}>
+            <View style={[styles.miniPill, { backgroundColor: theme.colors.status.missedBg, flexDirection: 'row', alignItems: 'center', gap: 4 }]}>
+              <AlertTriangle size={12} color={theme.colors.status.missed} strokeWidth={2.2} />
               <Text style={[styles.miniPillText, { color: theme.colors.status.missed }]}>
-                ⚠️ {summary.missed} Overdue
+                {summary.missed} Overdue
               </Text>
             </View>
           )}
 
           {summary.skipped > 0 && (
-            <View style={[styles.miniPill, { backgroundColor: theme.colors.surfaceSecondary }]}>
+            <View style={[styles.miniPill, { backgroundColor: theme.colors.surfaceSecondary, flexDirection: 'row', alignItems: 'center', gap: 4 }]}>
+              <X size={12} color={theme.colors.textMuted} strokeWidth={2.2} />
               <Text style={[styles.miniPillText, { color: theme.colors.textMuted }]}>
-                ✕ {summary.skipped}
+                {summary.skipped}
               </Text>
             </View>
           )}

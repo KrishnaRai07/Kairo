@@ -12,6 +12,25 @@ import {
   TextInput,
   Platform,
 } from 'react-native';
+import {
+  Mic,
+  Volume2,
+  ShieldCheck,
+  KeyRound,
+  Bell,
+  Clock,
+  Play,
+  AlertTriangle,
+  Smartphone,
+  Timer,
+  Database,
+  Upload,
+  Download,
+  Trash2,
+  ChevronDown,
+  ChevronUp,
+  X,
+} from 'lucide-react-native';
 import { LockType, UserSettings } from '../types/task';
 import { TaskRepository } from '../database/taskRepository';
 import { testVoiceAssistant } from '../services/voiceService';
@@ -235,7 +254,7 @@ export const SettingsView: React.FC<Props> = ({
           <View style={styles.settingInfo}>
             <Text style={styles.cardTitle}>Visual Aesthetic</Text>
             <Text style={styles.cardSubtitle}>
-              {settings.themeMode === 'dark' ? '⚡ Obsidian Dark Mode' : '🌱 Nordic Light Mode'}
+              {settings.themeMode === 'dark' ? 'Obsidian Dark Mode' : 'Nordic Light Mode'}
             </Text>
           </View>
           <Switch
@@ -261,8 +280,13 @@ export const SettingsView: React.FC<Props> = ({
             activeOpacity={0.7}
           >
             <View style={styles.rowAlign}>
-              <Text style={styles.cardTitle}>🎙️ Voice Coach</Text>
-              <Text style={styles.dropdownChevron}>{voiceExpanded ? '▲' : '▼'}</Text>
+              <Mic size={16} color={theme.colors.primary} strokeWidth={2.2} />
+              <Text style={styles.cardTitle}>Voice Coach</Text>
+              {voiceExpanded ? (
+                <ChevronUp size={15} color={theme.colors.primary} strokeWidth={2.2} />
+              ) : (
+                <ChevronDown size={15} color={theme.colors.primary} strokeWidth={2.2} />
+              )}
             </View>
             <Text style={styles.cardSubtitleCompact} numberOfLines={1}>
               {settings.enableVoiceAlerts ?? true
@@ -325,11 +349,12 @@ export const SettingsView: React.FC<Props> = ({
             </View>
 
             <TouchableOpacity
-              style={styles.previewVoiceBtn}
+              style={[styles.previewVoiceBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
               onPress={() => testVoiceAssistant(settings)}
               activeOpacity={0.8}
             >
-              <Text style={styles.previewVoiceBtnText}>🔊 Preview Voice Alert</Text>
+              <Volume2 size={15} color="#38BDF8" strokeWidth={2.2} />
+              <Text style={styles.previewVoiceBtnText}>Preview Voice Alert</Text>
             </TouchableOpacity>
           </View>
         )}
@@ -338,7 +363,10 @@ export const SettingsView: React.FC<Props> = ({
       {/* 3. Inbuilt App Lock & 5-Question Security */}
       <View style={styles.card}>
         <View style={styles.rowBetween}>
-          <Text style={styles.cardTitle}>🔐 App Lock & Recovery</Text>
+          <View style={styles.rowAlign}>
+            <ShieldCheck size={16} color={theme.colors.primary} strokeWidth={2.2} />
+            <Text style={styles.cardTitle}>App Lock & Recovery</Text>
+          </View>
           {lockConfigured && settings.enableAppLock ? (
             <Text style={styles.activeBadge}>{formatLockTypeBadge(configuredLockType)}</Text>
           ) : (
@@ -351,11 +379,12 @@ export const SettingsView: React.FC<Props> = ({
 
         {!lockConfigured ? (
           <TouchableOpacity
-            style={styles.setupLockBtn}
+            style={[styles.setupLockBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
             onPress={() => setSetupModalVisible(true)}
             activeOpacity={0.85}
           >
-            <Text style={styles.setupLockBtnText}>🔐 Setup PIN / Password Lock</Text>
+            <ShieldCheck size={16} color="#FFFFFF" strokeWidth={2.2} />
+            <Text style={styles.setupLockBtnText}>Setup PIN / Password Lock</Text>
           </TouchableOpacity>
         ) : (
           <>
@@ -415,10 +444,11 @@ export const SettingsView: React.FC<Props> = ({
 
             <View style={styles.lockActionsRow}>
               <TouchableOpacity
-                style={styles.changeLockBtn}
+                style={[styles.changeLockBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
                 onPress={() => setSetupModalVisible(true)}
               >
-                <Text style={styles.changeLockBtnText}>🔑 Change PIN / Questions</Text>
+                <KeyRound size={14} color={styles.changeLockBtnText.color} strokeWidth={2.2} />
+                <Text style={styles.changeLockBtnText}>Change PIN / Questions</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -435,7 +465,10 @@ export const SettingsView: React.FC<Props> = ({
       {/* 4. Notification & Haptic Reminders (Compact) */}
       <View style={styles.card}>
         <View style={styles.rowBetween}>
-          <Text style={styles.cardTitle}>🔔 Alerts & Reminders</Text>
+          <View style={styles.rowAlign}>
+            <Bell size={16} color={theme.colors.primary} strokeWidth={2.2} />
+            <Text style={styles.cardTitle}>Alerts & Reminders</Text>
+          </View>
           <Text style={styles.miniActiveCount}>
             {[
               settings.enable15MinReminder,
@@ -456,7 +489,7 @@ export const SettingsView: React.FC<Props> = ({
             activeOpacity={0.75}
           >
             <View style={styles.reminderPillContent}>
-              <Text style={styles.reminderPillIcon}>⏰</Text>
+              <Clock size={14} color={settings.enable15MinReminder ? theme.colors.primary : theme.colors.textSecondary} strokeWidth={2.2} />
               <Text style={[styles.reminderPillText, settings.enable15MinReminder && styles.reminderPillTextActive]}>
                 15m Before
               </Text>
@@ -473,7 +506,7 @@ export const SettingsView: React.FC<Props> = ({
             activeOpacity={0.75}
           >
             <View style={styles.reminderPillContent}>
-              <Text style={styles.reminderPillIcon}>🚀</Text>
+              <Play size={14} color={settings.enableStartReminder ? theme.colors.primary : theme.colors.textSecondary} strokeWidth={2.2} />
               <Text style={[styles.reminderPillText, settings.enableStartReminder && styles.reminderPillTextActive]}>
                 At Start
               </Text>
@@ -490,7 +523,7 @@ export const SettingsView: React.FC<Props> = ({
             activeOpacity={0.75}
           >
             <View style={styles.reminderPillContent}>
-              <Text style={styles.reminderPillIcon}>⚠️</Text>
+              <AlertTriangle size={14} color={settings.enableOverdueReminder ? theme.colors.primary : theme.colors.textSecondary} strokeWidth={2.2} />
               <Text style={[styles.reminderPillText, settings.enableOverdueReminder && styles.reminderPillTextActive]}>
                 Overdue
               </Text>
@@ -508,7 +541,7 @@ export const SettingsView: React.FC<Props> = ({
             activeOpacity={0.75}
           >
             <View style={styles.reminderPillContent}>
-              <Text style={styles.reminderPillIcon}>📳</Text>
+              <Smartphone size={14} color={(settings.enableHaptics ?? true) ? theme.colors.primary : theme.colors.textSecondary} strokeWidth={2.2} />
               <Text style={[styles.reminderPillText, (settings.enableHaptics ?? true) && styles.reminderPillTextActive]}>
                 Haptics
               </Text>
@@ -531,8 +564,13 @@ export const SettingsView: React.FC<Props> = ({
           <View style={styles.rowBetween}>
             <View style={styles.accordionHeaderLeft}>
               <View style={styles.rowAlign}>
-                <Text style={styles.cardTitle}>⏱️ Schedule Defaults</Text>
-                <Text style={styles.dropdownChevron}>{scheduleExpanded ? '▲' : '▼'}</Text>
+                <Timer size={16} color={theme.colors.primary} strokeWidth={2.2} />
+                <Text style={styles.cardTitle}>Schedule Defaults</Text>
+                {scheduleExpanded ? (
+                  <ChevronUp size={15} color={theme.colors.primary} strokeWidth={2.2} />
+                ) : (
+                  <ChevronDown size={15} color={theme.colors.primary} strokeWidth={2.2} />
+                )}
               </View>
               <Text style={styles.cardSubtitleCompact} numberOfLines={1}>
                 {`${settings.defaultDurationMinutes}m block · Starts ${
@@ -636,7 +674,10 @@ export const SettingsView: React.FC<Props> = ({
 
       {/* 6. Local Storage & Backup */}
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>💾 Local Backup & Data</Text>
+        <View style={styles.rowAlign}>
+          <Database size={16} color={theme.colors.primary} strokeWidth={2.2} />
+          <Text style={styles.cardTitle}>Local Backup & Data</Text>
+        </View>
         <Text style={styles.cardSubtitle}>100% offline SQLite storage on your device</Text>
 
         <View style={styles.statsRow}>
@@ -662,27 +703,30 @@ export const SettingsView: React.FC<Props> = ({
 
         <View style={styles.buttonStack}>
           <TouchableOpacity
-            style={styles.exportBtn}
+            style={[styles.exportBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
             onPress={handleExportData}
             activeOpacity={0.8}
           >
-            <Text style={styles.exportBtnText}>📤 Export JSON Backup</Text>
+            <Upload size={14} color={theme.colors.primary} strokeWidth={2.2} />
+            <Text style={styles.exportBtnText}>Export JSON Backup</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.restoreBtn}
+            style={[styles.restoreBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
             onPress={() => setRestoreModalVisible(true)}
             activeOpacity={0.8}
           >
-            <Text style={styles.restoreBtnText}>📥 Restore / Import Backup</Text>
+            <Download size={14} color={theme.colors.textSecondary} strokeWidth={2.2} />
+            <Text style={styles.restoreBtnText}>Restore / Import Backup</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.resetBtn}
+            style={[styles.resetBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
             onPress={handleClearAll}
             activeOpacity={0.8}
           >
-            <Text style={styles.resetBtnText}>⚠️ Clear All Local Data</Text>
+            <Trash2 size={14} color="#EF4444" strokeWidth={2.2} />
+            <Text style={styles.resetBtnText}>Clear All Local Data</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -722,12 +766,15 @@ export const SettingsView: React.FC<Props> = ({
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>📥 Restore Backup</Text>
+              <View style={styles.rowAlign}>
+                <Download size={18} color={theme.colors.primary} strokeWidth={2.2} />
+                <Text style={styles.modalTitle}>Restore Backup</Text>
+              </View>
               <TouchableOpacity
                 onPress={() => setRestoreModalVisible(false)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <Text style={styles.modalCloseText}>✕</Text>
+                <X size={18} color={theme.colors.textSecondary} strokeWidth={2.2} />
               </TouchableOpacity>
             </View>
 

@@ -22,6 +22,7 @@ import { Task, TaskHistoryEvent } from '../types/task';
 import { Theme } from '../theme/theme';
 import { computeMonthlyFlowTrend, computeYearlyFlowTrend } from '../services/analyticsService';
 import { triggerSelectionHaptic } from '../services/hapticsService';
+import { X, Calendar, CalendarRange, ChevronLeft, ChevronRight, Lightbulb } from 'lucide-react-native';
 
 interface FlowTrendsModalProps {
   visible: boolean;
@@ -211,7 +212,7 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
               }}
               activeOpacity={0.7}
             >
-              <Text style={styles.closeBtnText}>✕</Text>
+              <X size={16} color={theme.colors.textSecondary} strokeWidth={2.2} />
             </TouchableOpacity>
           </View>
 
@@ -226,14 +227,17 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
                 }}
                 activeOpacity={0.8}
               >
-                <Text
-                  style={[
-                    styles.periodOptionText,
-                    period === 'monthly' && styles.periodOptionTextActive,
-                  ]}
-                >
-                  📅 Monthly (Daily)
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Calendar size={14} color={period === 'monthly' ? theme.colors.primary : theme.colors.textMuted} strokeWidth={2.2} />
+                  <Text
+                    style={[
+                      styles.periodOptionText,
+                      period === 'monthly' && styles.periodOptionTextActive,
+                    ]}
+                  >
+                    Monthly (Daily)
+                  </Text>
+                </View>
               </TouchableOpacity>
 
               <TouchableOpacity
@@ -244,21 +248,24 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
                 }}
                 activeOpacity={0.8}
               >
-                <Text
-                  style={[
-                    styles.periodOptionText,
-                    period === 'yearly' && styles.periodOptionTextActive,
-                  ]}
-                >
-                  📆 Yearly (Months)
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <CalendarRange size={14} color={period === 'yearly' ? theme.colors.primary : theme.colors.textMuted} strokeWidth={2.2} />
+                  <Text
+                    style={[
+                      styles.periodOptionText,
+                      period === 'yearly' && styles.periodOptionTextActive,
+                    ]}
+                  >
+                    Yearly (Months)
+                  </Text>
+                </View>
               </TouchableOpacity>
             </View>
 
             {/* Date / Month Navigator */}
             <View style={styles.navRow}>
               <TouchableOpacity style={styles.navArrowBtn} onPress={handlePrev} activeOpacity={0.7}>
-                <Text style={styles.navArrowText}>◀</Text>
+                <ChevronLeft size={18} color={theme.colors.primary} strokeWidth={2.2} />
               </TouchableOpacity>
               <Text style={styles.navTitle}>
                 {period === 'monthly' ? monthlyData.monthName : `${selectedYear} Overview`}
@@ -273,7 +280,7 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
                 disabled={period === 'monthly' ? isCurrentMonthOrFuture : isCurrentYearOrFuture}
                 activeOpacity={0.7}
               >
-                <Text style={styles.navArrowText}>▶</Text>
+                <ChevronRight size={18} color={theme.colors.primary} strokeWidth={2.2} />
               </TouchableOpacity>
             </View>
 
@@ -291,7 +298,7 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
                     <Text style={[styles.summaryCardValue, { color: '#38BDF8' }]}>
                       {monthlyData.peakScore}
                     </Text>
-                    <Text style={styles.summaryCardSub}>High Score 🔥</Text>
+                    <Text style={styles.summaryCardSub}>High Score</Text>
                   </View>
                   <View style={styles.summaryCard}>
                     <Text style={styles.summaryCardLabel}>Mastery Days</Text>
@@ -593,7 +600,7 @@ export const FlowTrendsModal: React.FC<FlowTrendsModalProps> = ({
 
             {/* Flow Trajectory Guidance Note */}
             <View style={styles.insightNoteCard}>
-              <Text style={styles.insightNoteIcon}>💡</Text>
+              <Lightbulb size={16} color={theme.colors.primary} strokeWidth={2} />
               <Text style={styles.insightNoteText}>
                 {period === 'monthly'
                   ? 'Consistency counts more than single-day spikes. Maintaining scores consistently above 80 locks your Flow Mastery Levels permanently.'

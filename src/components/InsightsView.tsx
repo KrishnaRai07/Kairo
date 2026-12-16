@@ -33,6 +33,7 @@ import { useTheme } from '../theme/ThemeContext';
 import { Theme } from '../theme/theme';
 import { formatDate } from '../utils/dateUtils';
 import { FlowTrendsModal } from './FlowTrendsModal';
+import { TrendingUp, ArrowUpRight, Shield, Target, Flame, Clock } from 'lucide-react-native';
 
 interface Props {
   tasks: Task[];
@@ -208,8 +209,9 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
 
           {/* Clickable Callout to View Trends */}
           <View style={styles.flowTrendCtaRow}>
-            <Text style={styles.flowTrendCtaText}>📈 View Monthly & Yearly Flow Trends</Text>
-            <Text style={styles.flowTrendCtaArrow}>↗</Text>
+            <TrendingUp size={14} color="#38BDF8" strokeWidth={2.2} />
+            <Text style={styles.flowTrendCtaText}>View Monthly & Yearly Flow Trends</Text>
+            <ArrowUpRight size={14} color="#38BDF8" strokeWidth={2.2} />
           </View>
         </TouchableOpacity>
       )}
@@ -288,7 +290,7 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
             <View style={[styles.sectionCard, styles.resilienceCard]}>
               <View style={styles.sectionHeader}>
                 <View style={styles.rowAlign}>
-                  <Text style={styles.resilienceIcon}>🛡️</Text>
+                  <Shield size={16} color="#38BDF8" strokeWidth={2.2} />
                   <Text style={styles.sectionTitle}>Resilience Score</Text>
                 </View>
                 <View style={styles.resilienceScoreBadge}>
@@ -316,7 +318,10 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
           {/* 3. Goals Snapshot */}
           {goals.length > 0 && (
             <View style={styles.sectionCard}>
-              <Text style={styles.sectionTitle}>🎯 Target Goals ({goals.length})</Text>
+              <View style={styles.rowAlign}>
+                <Target size={16} color={theme.colors.primary} strokeWidth={2.2} />
+                <Text style={styles.sectionTitle}>Target Goals ({goals.length})</Text>
+              </View>
               {goals.map((g) => {
                 const pct = Math.round(g.completionRate * 100);
                 return (
@@ -352,9 +357,12 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
                 <Text style={styles.matrixStatLabel}>Active Days</Text>
               </View>
               <View style={styles.matrixStatPill}>
-                <Text style={styles.matrixStatValue}>
-                  🔥 {currentStreak} {currentStreak === 1 ? 'Day' : 'Days'}
-                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <Flame size={15} color="#F59E0B" strokeWidth={2.2} />
+                  <Text style={styles.matrixStatValue}>
+                    {currentStreak} {currentStreak === 1 ? 'Day' : 'Days'}
+                  </Text>
+                </View>
                 <Text style={styles.matrixStatLabel}>Current Streak</Text>
               </View>
             </View>
@@ -402,7 +410,10 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
           {focusDist && (
             <View style={styles.sectionCard}>
               <View style={styles.sectionHeader}>
-                <Text style={styles.sectionTitle}>⏰ Focus Windows</Text>
+                <View style={styles.rowAlign}>
+                  <Clock size={16} color={theme.colors.primary} strokeWidth={2.2} />
+                  <Text style={styles.sectionTitle}>Focus Windows</Text>
+                </View>
                 <Text style={styles.peakBadge}>{focusDist.peakWindow}</Text>
               </View>
 

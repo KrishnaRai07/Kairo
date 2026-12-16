@@ -1,5 +1,18 @@
 import React, { useState, useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Platform } from 'react-native';
+import {
+  Check,
+  RotateCw,
+  X,
+  ChevronUp,
+  ChevronDown,
+  Pencil,
+  History,
+  Trash2,
+  Calendar,
+  Target,
+  HeartHandshake,
+} from 'lucide-react-native';
 import { Task, TaskStatus } from '../types/task';
 import { formatTime, formatDuration, formatDate } from '../utils/dateUtils';
 import { useTheme } from '../theme/ThemeContext';
@@ -117,25 +130,40 @@ export const TaskCard: React.FC<Props> = ({
 
       {/* Subtle Single-Line Status Meta */}
       {isMissed && (
-        <Text style={styles.missedHintText}>
-          🤝 Missed schedule · Done Late or Reschedule anytime
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 8 }}>
+          <HeartHandshake size={13} color={theme.colors.status.missed} strokeWidth={2} />
+          <Text style={[styles.missedHintText, { marginBottom: 0 }]}>
+            Missed schedule · Done Late or Reschedule anytime
+          </Text>
+        </View>
       )}
       {task.status === 'completed' && task.completedAt && (
-        <Text style={styles.completedHintText}>
-          ✓ Completed at {formatTime(task.completedAt, timeFormat)}
-        </Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 8 }}>
+          <Check size={13} color={theme.colors.status.completed} strokeWidth={2.4} />
+          <Text style={[styles.completedHintText, { marginBottom: 0 }]}>
+            Completed at {formatTime(task.completedAt, timeFormat)}
+          </Text>
+        </View>
       )}
 
       {/* Expanded Details Section */}
       {isExpanded && (
         <View style={styles.detailsExpansion}>
-          <Text style={styles.detailRowText}>📅 {formatDate(new Date(task.startTime))} · Priority: {task.priority.toUpperCase()}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Calendar size={12} color={theme.colors.textMuted} strokeWidth={2} />
+            <Text style={styles.detailRowText}>{formatDate(new Date(task.startTime))} · Priority: {task.priority.toUpperCase()}</Text>
+          </View>
           {task.updatedAt && (
-            <Text style={styles.detailRowText}>✏️ Updated {formatTime(task.updatedAt, timeFormat)}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Pencil size={12} color={theme.colors.textMuted} strokeWidth={2} />
+              <Text style={styles.detailRowText}>Updated {formatTime(task.updatedAt, timeFormat)}</Text>
+            </View>
           )}
           {task.goalId && (
-            <Text style={styles.detailRowText}>🎯 Goal Milestone: Day {task.goalDayNumber}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Target size={12} color={theme.colors.primary} strokeWidth={2} />
+              <Text style={styles.detailRowText}>Goal Milestone: Day {task.goalDayNumber}</Text>
+            </View>
           )}
         </View>
       )}
@@ -145,43 +173,47 @@ export const TaskCard: React.FC<Props> = ({
         {!isTerminal ? (
           <>
             <TouchableOpacity
-              style={[styles.primaryActionBtn, styles.completeBtn]}
+              style={[styles.primaryActionBtn, styles.completeBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 }]}
               onPress={() => onComplete(task)}
               activeOpacity={0.8}
             >
+              <Check size={14} color={styles.completeBtnText.color} strokeWidth={2.5} />
               <Text style={styles.completeBtnText} numberOfLines={1}>
-                {isMissed ? '✓ Done Late' : '✓ Done'}
+                {isMissed ? 'Done Late' : 'Done'}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.primaryActionBtn, styles.rescheduleBtn]}
+              style={[styles.primaryActionBtn, styles.rescheduleBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 }]}
               onPress={() => onReschedule(task)}
               activeOpacity={0.8}
             >
+              <RotateCw size={13} color={styles.rescheduleBtnText.color} strokeWidth={2.2} />
               <Text style={styles.rescheduleBtnText} numberOfLines={1}>
-                ↻ Reschedule
+                Reschedule
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
-              style={[styles.primaryActionBtn, styles.skipBtn]}
+              style={[styles.primaryActionBtn, styles.skipBtn, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 }]}
               onPress={() => onSkip(task)}
               activeOpacity={0.8}
             >
+              <X size={13} color={styles.skipBtnText.color} strokeWidth={2.2} />
               <Text style={styles.skipBtnText} numberOfLines={1}>
-                ✕ Skip
+                Skip
               </Text>
             </TouchableOpacity>
           </>
         ) : (
           <TouchableOpacity
-            style={[styles.primaryActionBtn, styles.rescheduleBtn, { flex: 1 }]}
+            style={[styles.primaryActionBtn, styles.rescheduleBtn, { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
             onPress={() => onReschedule(task)}
             activeOpacity={0.8}
           >
+            <RotateCw size={13} color={styles.rescheduleBtnText.color} strokeWidth={2.2} />
             <Text style={styles.rescheduleBtnText} numberOfLines={1}>
-              ↻ Re-run / Reschedule
+              Re-run / Reschedule
             </Text>
           </TouchableOpacity>
         )}
@@ -192,9 +224,15 @@ export const TaskCard: React.FC<Props> = ({
         <TouchableOpacity
           onPress={() => setIsExpanded(!isExpanded)}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
         >
+          {isExpanded ? (
+            <ChevronUp size={14} color={theme.colors.textMuted} strokeWidth={2} />
+          ) : (
+            <ChevronDown size={14} color={theme.colors.textMuted} strokeWidth={2} />
+          )}
           <Text style={styles.utilityText}>
-            {isExpanded ? '▴ Less' : '▾ More'}
+            {isExpanded ? 'Less' : 'More'}
           </Text>
         </TouchableOpacity>
 
@@ -203,23 +241,27 @@ export const TaskCard: React.FC<Props> = ({
             <TouchableOpacity
               onPress={() => onEdit(task)}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
             >
-              <Text style={styles.utilityText}>✏️ Edit</Text>
+              <Pencil size={13} color={theme.colors.textMuted} strokeWidth={2} />
+              <Text style={styles.utilityText}>Edit</Text>
             </TouchableOpacity>
           )}
 
           <TouchableOpacity
             onPress={() => onViewHistory(task)}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}
           >
-            <Text style={styles.utilityText}>📜 Log</Text>
+            <History size={13} color={theme.colors.textMuted} strokeWidth={2} />
+            <Text style={styles.utilityText}>Log</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={handleDeletePress}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
-            <Text style={styles.utilityDeleteText}>🗑️</Text>
+            <Trash2 size={14} color={theme.colors.textMuted} strokeWidth={2} />
           </TouchableOpacity>
         </View>
       </View>

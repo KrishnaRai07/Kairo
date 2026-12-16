@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Alert } from 'react-native';
+import { Target, Trash2 } from 'lucide-react-native';
 import { GoalProgress } from '../types/task';
 import { useTheme } from '../theme/ThemeContext';
 import { Theme } from '../theme/theme';
@@ -41,7 +42,7 @@ export const GoalProgressCard: React.FC<Props> = ({
         activeOpacity={0.8}
       >
         <View style={styles.emptyLeftRow}>
-          <Text style={styles.emptyIcon}>🎯</Text>
+          <Target size={18} color={theme.colors.primary} strokeWidth={2} style={{ marginRight: 8 }} />
           <Text style={styles.emptyStripTitle}>Track a 30-Day Target Goal</Text>
         </View>
         <View style={styles.emptyAddPill}>
@@ -54,7 +55,10 @@ export const GoalProgressCard: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>🎯 GOALS ({goals.length})</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Target size={15} color={theme.colors.primary} strokeWidth={2.2} />
+          <Text style={styles.sectionTitle}>GOALS ({goals.length})</Text>
+        </View>
         <TouchableOpacity
           style={styles.addMiniBtn}
           onPress={onOpenCreateGoal}
@@ -89,7 +93,7 @@ export const GoalProgressCard: React.FC<Props> = ({
                   onPress={() => handleDeletePress(g)}
                   hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                 >
-                  <Text style={styles.deleteBtnText}>🗑️</Text>
+                  <Trash2 size={15} color={theme.colors.textMuted} strokeWidth={2} />
                 </TouchableOpacity>
               </View>
             </View>

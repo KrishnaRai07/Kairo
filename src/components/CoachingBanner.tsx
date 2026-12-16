@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { CheckCircle2, HeartHandshake } from 'lucide-react-native';
 import { DayProgressSummary } from '../types/task';
 import { useTheme } from '../theme/ThemeContext';
 import { Theme } from '../theme/theme';
@@ -20,7 +21,7 @@ export const CoachingBanner: React.FC<Props> = ({ summary }) => {
   if (summary.completed === summary.total && summary.total > 0) {
     return (
       <View style={[styles.pillBanner, styles.successBg]}>
-        <Text style={styles.icon}>🎉</Text>
+        <CheckCircle2 size={16} color={theme.colors.status.completed} strokeWidth={2.2} style={{ marginRight: 8 }} />
         <Text style={[styles.message, styles.successText]}>
           All {summary.total} planned tasks complete today. Well done!
         </Text>
@@ -31,7 +32,7 @@ export const CoachingBanner: React.FC<Props> = ({ summary }) => {
   if (summary.missed > 0) {
     return (
       <View style={[styles.pillBanner, styles.warningBg]}>
-        <Text style={styles.icon}>🤝</Text>
+        <HeartHandshake size={16} color={theme.colors.status.missed} strokeWidth={2.2} style={{ marginRight: 8 }} />
         <Text style={[styles.message, styles.warningText]}>
           {summary.missed} task{summary.missed > 1 ? 's' : ''} overdue — tap Done Late or Reschedule without guilt.
         </Text>
