@@ -329,9 +329,6 @@ export default function App() {
             <Text style={[styles.appTitle, { color: activeTheme.colors.textPrimary }]}>Kairo</Text>
             <View style={styles.kairoBeacon} />
           </View>
-          <Text style={[styles.appSubtitle, { color: activeTheme.colors.textSecondary }]}>
-            Intentional Daily Flow
-          </Text>
         </View>
         <TouchableOpacity
           style={[
@@ -414,7 +411,7 @@ export default function App() {
                   Nothing Scheduled
                 </Text>
                 <Text style={[styles.emptyText, { color: activeTheme.colors.textSecondary }]}>
-                  Keep your focus balanced. Add a realistic intention to begin your flow.
+                  No tasks scheduled for today.
                 </Text>
                 <TouchableOpacity
                   style={[styles.emptyAddButton, { backgroundColor: activeTheme.colors.primary }]}

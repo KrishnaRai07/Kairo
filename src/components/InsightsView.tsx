@@ -132,7 +132,6 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
       {/* Title Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Insights</Text>
-        <Text style={styles.subtitle}>Intentional reflection & execution momentum</Text>
       </View>
 
       {/* 0. Flow Mastery & Overall Score Spotlight Hero (Clickable to view Trends) */}
@@ -159,11 +158,6 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
               <Text style={styles.scoreUnit}>FLOW</Text>
             </View>
           </View>
-
-          {/* Motivational Psychological Safety Coaching */}
-          <Text style={styles.flowMotivationalText}>
-            {flowScore.motivationalMessage}
-          </Text>
 
           {/* Level Up Progress Meter (Days + Consistency Gate) */}
           <View style={styles.levelProgressContainer}>
@@ -301,7 +295,6 @@ export const InsightsView: React.FC<Props> = ({ tasks, selectedDate }) => {
               <Text style={styles.resilienceNarrative}>
                 Recovered <Text style={styles.boldText}>{resilience.recoveredCount}</Text> of{' '}
                 <Text style={styles.boldText}>{resilience.totalDisruptions}</Text> disrupted tasks
-                without giving up. Consistency is persistence, not perfection.
               </Text>
 
               <View style={styles.resilienceBarTrack}>
@@ -577,13 +570,13 @@ const getStyles = (theme: Theme, isDark: boolean) =>
       borderRadius: theme.radius.xl,
       padding: 16,
       marginBottom: 16,
-      borderWidth: 1.5,
-      borderColor: isDark ? 'rgba(56, 189, 248, 0.45)' : 'rgba(2, 132, 199, 0.35)',
-      shadowColor: isDark ? '#38BDF8' : '#0284C7',
-      shadowOffset: { width: 0, height: 3 },
-      shadowOpacity: isDark ? 0.35 : 0.20,
-      shadowRadius: 14,
-      elevation: 6,
+      borderWidth: 1,
+      borderColor: isDark ? 'rgba(56, 189, 248, 0.22)' : 'rgba(2, 132, 199, 0.18)',
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: isDark ? 0.2 : 0.06,
+      shadowRadius: 6,
+      elevation: 2,
     },
     flowHeroHeader: {
       flexDirection: 'row',

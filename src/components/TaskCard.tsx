@@ -11,7 +11,6 @@ import {
   Trash2,
   Calendar,
   Target,
-  HeartHandshake,
 } from 'lucide-react-native';
 import { Task, TaskStatus } from '../types/task';
 import { formatTime, formatDuration, formatDate } from '../utils/dateUtils';
@@ -127,24 +126,6 @@ export const TaskCard: React.FC<Props> = ({
           </Text>
         ) : null}
       </View>
-
-      {/* Subtle Single-Line Status Meta */}
-      {isMissed && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 8 }}>
-          <HeartHandshake size={13} color={theme.colors.status.missed} strokeWidth={2} />
-          <Text style={[styles.missedHintText, { marginBottom: 0 }]}>
-            Missed schedule · Done Late or Reschedule anytime
-          </Text>
-        </View>
-      )}
-      {task.status === 'completed' && task.completedAt && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 8 }}>
-          <Check size={13} color={theme.colors.status.completed} strokeWidth={2.4} />
-          <Text style={[styles.completedHintText, { marginBottom: 0 }]}>
-            Completed at {formatTime(task.completedAt, timeFormat)}
-          </Text>
-        </View>
-      )}
 
       {/* Expanded Details Section */}
       {isExpanded && (
@@ -277,22 +258,21 @@ const getStyles = (theme: Theme, isDark: boolean) =>
       padding: 13,
       marginHorizontal: theme.spacing.base,
       marginBottom: 10,
-      borderWidth: 1.2,
-      borderColor: isDark ? 'rgba(56, 189, 248, 0.38)' : 'rgba(2, 132, 199, 0.30)',
-      shadowColor: isDark ? '#38BDF8' : '#0284C7',
-      shadowOffset: { width: 0, height: 2.5 },
-      shadowOpacity: isDark ? 0.28 : 0.16,
-      shadowRadius: 8,
-      elevation: 4,
+      borderWidth: 1,
+      borderColor: isDark ? 'rgba(255, 255, 255, 0.06)' : theme.colors.borderSubtle,
+      shadowColor: '#000000',
+      shadowOffset: { width: 0, height: 1 },
+      shadowOpacity: isDark ? 0.15 : 0.05,
+      shadowRadius: 3,
+      elevation: 1,
     },
     cardActive: {
-      borderColor: isDark ? '#38BDF8' : theme.colors.primary,
-      borderLeftWidth: 3.5,
+      borderColor: isDark ? 'rgba(56, 189, 248, 0.45)' : theme.colors.primary,
+      borderLeftWidth: 3,
       borderLeftColor: isDark ? '#38BDF8' : theme.colors.primary,
       backgroundColor: isDark ? '#161F30' : theme.colors.status.inProgressBg,
-      shadowColor: isDark ? '#38BDF8' : theme.colors.primary,
-      shadowOpacity: isDark ? 0.45 : 0.25,
-      shadowRadius: 10,
+      shadowOpacity: isDark ? 0.2 : 0.08,
+      shadowRadius: 4,
       elevation: 6,
     },
     cardMissed: {

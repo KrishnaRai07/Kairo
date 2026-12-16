@@ -245,7 +245,6 @@ export const SettingsView: React.FC<Props> = ({
       {/* Title */}
       <View style={styles.header}>
         <Text style={styles.title}>Settings</Text>
-        <Text style={styles.subtitle}>Personalize voice alerts, security & workspace</Text>
       </View>
 
       {/* 1. Visual Aesthetic (Single Theme Toggle Switch) */}
@@ -739,12 +738,8 @@ export const SettingsView: React.FC<Props> = ({
             <Text style={styles.versionBadgeText}>v2.0</Text>
           </View>
         </View>
-        <Text style={styles.aboutTagline}>Master your daily flow. Without the guilt.</Text>
         <Text style={styles.copyrightText}>
           All rights reserved by Krishna Innovations Ltd (KIL)
-        </Text>
-        <Text style={styles.madeWithLoveText}>
-          Engineered with calm precision
         </Text>
       </View>
 
