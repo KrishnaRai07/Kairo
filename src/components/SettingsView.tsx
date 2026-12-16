@@ -310,10 +310,6 @@ export const SettingsView: React.FC<Props> = ({
 
         {voiceExpanded && (
           <View style={styles.accordionBody}>
-            <Text style={styles.cardSubtitle}>
-              Speaks reminders 15 min before & at start when active or tapped
-            </Text>
-
             <View style={styles.salutationRow}>
               <Text style={styles.miniFieldLabel}>Call me:</Text>
               <TextInput
@@ -372,9 +368,6 @@ export const SettingsView: React.FC<Props> = ({
             <Text style={styles.offBadge}>Off</Text>
           )}
         </View>
-        <Text style={styles.cardSubtitle}>
-          PIN or password protection with 5 recovery questions
-        </Text>
 
         {!lockConfigured ? (
           <TouchableOpacity
@@ -677,7 +670,6 @@ export const SettingsView: React.FC<Props> = ({
           <Database size={16} color={theme.colors.primary} strokeWidth={2.2} />
           <Text style={styles.cardTitle}>Local Backup & Data</Text>
         </View>
-        <Text style={styles.cardSubtitle}>100% offline SQLite storage on your device</Text>
 
         <View style={styles.statsRow}>
           <View style={styles.statBox}>
@@ -841,10 +833,8 @@ const getStyles = (theme: Theme, isDark: boolean) =>
     card: {
       backgroundColor: theme.colors.surface,
       borderRadius: theme.radius.lg,
-      padding: 14,
-      marginBottom: 12,
-      borderWidth: 1,
-      borderColor: isDark ? 'rgba(255, 255, 255, 0.08)' : theme.colors.borderSubtle,
+      padding: 12,
+      marginBottom: 8,
       ...theme.shadows.card,
     },
     rowBetween: {
